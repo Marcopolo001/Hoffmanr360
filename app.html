@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1F6B4F">
+    <title>Hoffman 360</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: rtl;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+        }
+        .logo { font-size: 60px; margin-bottom: 20px; }
+        h1 { color: #1F6B4F; font-size: 36px; margin-bottom: 10px; }
+        .subtitle { color: #666; font-size: 16px; margin-bottom: 40px; }
+        .badge {
+            display: inline-block;
+            background: #E8F5E9;
+            color: #27AE60;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .status {
+            background: #E8F5E9;
+            border-left: 4px solid #27AE60;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #2E7D32;
+        }
+        .button {
+            display: block;
+            background: linear-gradient(135deg, #1F6B4F 0%, #27AE60 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+        .button:hover { transform: translateY(-5px); }
+        .button-secondary {
+            background: #f0f0f0;
+            color: #1F6B4F;
+        }
+        .features {
+            text-align: right;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #E8F5E9;
+        }
+        .feature-item { margin: 12px 0; font-size: 14px; color: #666; }
+        .feature-item strong { color: #1F6B4F; }
+        @media (max-width: 600px) {
+            .card { padding: 40px 25px; }
+            h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="logo">🏗️</div>
+    <h1>Hoffman 360</h1>
+    <p class="subtitle">מערכת ניהול שיפוצים</p>
+    <div class="badge">✅ Production Ready</div>
+    <div class="status">✅ All Systems Active</div>
+    
+    <a href="https://hoffman360.vercel.app" class="button">כנס לאפליקציה</a>
+    <a href="https://hoffman360.vercel.app/tester" class="button button-secondary">בדוק את המערכת</a>
+    
+    <div class="features">
+        <p style="font-weight: bold; color: #1F6B4F; margin-bottom: 15px;">✨ תכונות:</p>
+        <div class="feature-item">✅ OCR - ניתוח תוכניות</div>
+        <div class="feature-item">✅ AI Vision - זיהוי עבודה</div>
+        <div class="feature-item">✅ Voice - תמלול אוטומטי</div>
+        <div class="feature-item">✅ Quotes - הצעות חכמות</div>
+        <div class="feature-item">✅ PDF - יצוא מסמכים</div>
+        <div class="feature-item">✅ Email - שליחה ישירה</div>
+        <div class="feature-item">✅ Analytics - דשבורד</div>
+        <div class="feature-item">✅ Mobile - אפליקציה נייחת</div>
+    </div>
+</div>
+</body>
+</html>

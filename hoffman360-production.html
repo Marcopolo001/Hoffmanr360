@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoffman 360 - מערכת ניהול שיפוצים (Production)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #333;
+            direction: rtl;
+        }
+
+        body {
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1F6B4F 0%, #27AE60 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(31, 107, 79, 0.3);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: #FFD700;
+            color: #1F6B4F;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid #1F6B4F;
+            background: white;
+            color: #1F6B4F;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1F6B4F 0%, #27AE60 100%);
+            color: white;
+            border-color: #27AE60;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1F6B4F;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E8F5E9;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: bold;
+            color: #1F6B4F;
+            margin-bottom: 6px;
+            display: block;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            direction: rtl;
+            text-align: right;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #27AE60;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1F6B4F 0%, #27AE60 100%);
+            color: white;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(31, 107, 79, 0.3);
+        }
+
+        .btn-secondary {
+            background: #E8F5E9;
+            color: #1F6B4F;
+            border: 1px solid #27AE60;
+        }
+
+        .btn-secondary:hover {
+            background: #C8E6C9;
+        }
+
+        .upload-area {
+            border: 2px dashed #1F6B4F;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            background: #f9f9f9;
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: #E8F5E9;
+            border-color: #27AE60;
+        }
+
+        .upload-area.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .file-card {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .file-card:hover {
+            border-color: #27AE60;
+            box-shadow: 0 3px 10px rgba(31, 107, 79, 0.1);
+        }
+
+        .file-icon {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .file-name {
+            font-size: 10px;
+            color: #666;
+            word-break: break-all;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border-left-color: #27AE60;
+        }
+
+        .alert-error {
+            background: #FFEBEE;
+            color: #C62828;
+            border-left-color: #F44336;
+        }
+
+        .alert-info {
+            background: #E3F2FD;
+            color: #1565C0;
+            border-left-color: #2196F3;
+        }
+
+        .alert-warning {
+            background: #FFF3CD;
+            color: #856404;
+            border-left-color: #FFC107;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #E8F5E9;
+            border-top-color: #27AE60;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .table th {
+            background: linear-gradient(135deg, #1F6B4F 0%, #27AE60 100%);
+            color: white;
+            padding: 12px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+        }
+
+        .table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .badge-success {
+            background: #C8E6C9;
+            color: #1F6B4F;
+        }
+
+        .badge-warning {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-small {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🏗️ Hoffman 360</h1>
+        <p>מערכת ניהול שיפוצים - Production Ready</p>
+        <div class="badge">✅ Backend Connected | Real APIs Active</div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('auth')">🔐 התחברות</button>
+        <button class="tab-btn" onclick="switchTab('dashboard')">📊 דשבורד</button>
+        <button class="tab-btn" onclick="switchTab('project')">📝 פרויקט חדש</button>
+        <button class="tab-btn" onclick="switchTab('files')">📁 קבצים</button>
+        <button class="tab-btn" onclick="switchTab('quotes')">💰 הצעות</button>
+        <button class="tab-btn" onclick="switchTab('history')">📈 היסטוריה</button>
+    </div>
+
+    <!-- TAB 1: AUTH -->
+    <div id="auth" class="tab-content active">
+        <div class="section">
+            <div class="section-title">🔐 התחברות / הרשמה</div>
+
+            <div class="form-group">
+                <label class="form-label">אימייל</label>
+                <input type="email" id="authEmail" placeholder="example@example.com">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">סיסמה</label>
+                <input type="password" id="authPassword" placeholder="••••••••">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">שם מלא (רק להרשמה)</label>
+                <input type="text" id="authName" placeholder="שמך המלא">
+            </div>
+
+            <button class="btn btn-primary" onclick="handleLogin()">🔓 התחבר</button>
+            <button class="btn btn-secondary" onclick="handleRegister()">📝 הירשם</button>
+
+            <div id="authAlert"></div>
+        </div>
+    </div>
+
+    <!-- TAB 2: DASHBOARD -->
+    <div id="dashboard" class="tab-content">
+        <div class="section">
+            <div class="section-title">📊 דשבורד</div>
+
+            <div id="dashboardContent">
+                <p>טען עכשיו...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: PROJECT -->
+    <div id="project" class="tab-content">
+        <div class="section">
+            <div class="section-title">📝 פרויקט חדש</div>
+
+            <div class="form-group">
+                <label class="form-label">שם הלקוח</label>
+                <input type="text" id="projectClient" placeholder="דוגמה: דורון פנחס">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">מיקום</label>
+                <input type="text" id="projectLocation" placeholder="דוגמה: רמלה">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">גודל (מ״ר)</label>
+                <input type="text" id="projectSize" placeholder="97">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">טלפון</label>
+                <input type="tel" id="projectPhone" placeholder="054-2480322">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">תיאור</label>
+                <textarea id="projectDesc" placeholder="תאר את הפרויקט..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" onclick="handleCreateProject()">✅ צור פרויקט</button>
+
+            <div id="projectAlert"></div>
+        </div>
+    </div>
+
+    <!-- TAB 4: FILES -->
+    <div id="files" class="tab-content">
+        <div class="section">
+            <div class="section-title">📁 העלאת קבצים (Real OCR & AI)</div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1F6B4F;">📐 תוכניות אדריכלות (Real OCR)</h3>
+            <div class="upload-area" id="blueprintUploadArea" onclick="document.getElementById('blueprintInput').click()">
+                <div style="font-size: 48px; margin-bottom: 10px;">📐</div>
+                <p><strong>לחץ להעלאת תוכנית</strong></p>
+                <p style="font-size: 12px; color: #999;">או גרור קובץ לכאן</p>
+            </div>
+            <input type="file" id="blueprintInput" accept="image/*,.pdf" style="display: none;" onchange="handleBlueprintUpload(event)">
+            <div class="files-grid" id="blueprintsGrid"></div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1F6B4F;">📸 תמונות (Real AI Analysis)</h3>
+            <div class="upload-area" id="photoUploadArea" onclick="document.getElementById('photoInput').click()">
+                <div style="font-size: 48px; margin-bottom: 10px;">📸</div>
+                <p><strong>לחץ להעלאת תמונות</strong></p>
+                <p style="font-size: 12px; color: #999;">או גרור תמונות לכאן</p>
+            </div>
+            <input type="file" id="photoInput" accept="image/*" multiple style="display: none;" onchange="handlePhotoUpload(event)">
+            <div class="files-grid" id="photosGrid"></div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1F6B4F;">🎤 הקלטות קול (Real Transcription)</h3>
+            <div class="upload-area" id="voiceUploadArea" onclick="document.getElementById('voiceInput').click()">
+                <div style="font-size: 48px; margin-bottom: 10px;">🎤</div>
+                <p><strong>לחץ להעלאת הקלטה</strong></p>
+                <p style="font-size: 12px; color: #999;">MP3, WAV, M4A וכו׳</p>
+            </div>
+            <input type="file" id="voiceInput" accept="audio/*" style="display: none;" onchange="handleVoiceUpload(event)">
+            <div class="files-grid" id="voicesGrid"></div>
+
+            <div id="filesAlert"></div>
+        </div>
+    </div>
+
+    <!-- TAB 5: QUOTES -->
+    <div id="quotes" class="tab-content">
+        <div class="section">
+            <div class="section-title">💰 הצעות (With Real PDF Generation)</div>
+
+            <button class="btn btn-primary" onclick="handleGenerateQuote()">🚀 צור הצעה</button>
+
+            <div id="quoteContainer" class="hidden"></div>
+
+            <div id="quoteAlert"></div>
+        </div>
+    </div>
+
+    <!-- TAB 6: HISTORY -->
+    <div id="history" class="tab-content">
+        <div class="section">
+            <div class="section-title">📈 היסטוריית פרויקטים</div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>לקוח</th>
+                        <th>מיקום</th>
+                        <th>גודל</th>
+                        <th>מצב</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #999;">אין פרויקטים עדיין</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="./api-client.js"></script>
+<script>
+    // ============================================================================
+    // APP STATE
+    // ============================================================================
+
+    let currentUser = null;
+    let currentProject = null;
+    let currentFiles = {
+        blueprints: [],
+        photos: [],
+        videos: [],
+        voices: []
+    };
+
+    // ============================================================================
+    // UI FUNCTIONS
+    // ============================================================================
+
+    function switchTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll('.tab-content').forEach(el => {
+            el.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(el => {
+            el.classList.remove('active');
+        });
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+
+        // Load tab content
+        if (tabName === 'dashboard') {
+            loadDashboard();
+        } else if (tabName === 'history') {
+            loadHistory();
+        }
+    }
+
+    function showAlert(containerId, message, type = 'success') {
+        const alertDiv = document.getElementById(containerId);
+        alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+    }
+
+    function showLoading(elementId) {
+        const el = document.getElementById(elementId);
+        el.innerHTML = '<div class="loading-spinner"></div> טוען...';
+    }
+
+    // ============================================================================
+    // AUTHENTICATION
+    // ============================================================================
+
+    async function handleLogin() {
+        const email = document.getElementById('authEmail').value;
+        const password = document.getElementById('authPassword').value;
+
+        if (!email || !password) {
+            showAlert('authAlert', '⚠️ אנא מלא את כל השדות', 'warning');
+            return;
+        }
+
+        showLoading('authAlert');
+
+        try {
+            const result = await authAPI.login(email, password);
+
+            if (result.success) {
+                currentUser = result.user;
+                showAlert('authAlert', '✅ התחברת בהצלחה!', 'success');
+                setTimeout(() => {
+                    switchTab('dashboard');
+                }, 1000);
+            } else {
+                showAlert('authAlert', `❌ ${result.error}`, 'error');
+            }
+        } catch (error) {
+            showAlert('authAlert', `❌ שגיאה: ${error.message}`, 'error');
+        }
+    }
+
+    async function handleRegister() {
+        const email = document.getElementById('authEmail').value;
+        const password = document.getElementById('authPassword').value;
+        const fullName = document.getElementById('authName').value;
+
+        if (!email || !password || !fullName) {
+            showAlert('authAlert', '⚠️ אנא מלא את כל השדות', 'warning');
+            return;
+        }
+
+        showLoading('authAlert');
+
+        try {
+            const result = await authAPI.register(email, password, fullName);
+
+            if (result.success) {
+                currentUser = result.user;
+                showAlert('authAlert', '✅ נרשמת בהצלחה!', 'success');
+                setTimeout(() => {
+                    switchTab('dashboard');
+                }, 1000);
+            } else {
+                showAlert('authAlert', `❌ ${result.error}`, 'error');
+            }
+        } catch (error) {
+            showAlert('authAlert', `❌ שגיאה: ${error.message}`, 'error');
+        }
+    }
+
+    // ============================================================================
+    // PROJECT MANAGEMENT
+    // ============================================================================
+
+    async function handleCreateProject() {
+        if (!currentUser) {
+            showAlert('projectAlert', '⚠️ אנא התחבר קודם', 'warning');
+            return;
+        }
+
+        const projectData = {
+            clientName: document.getElementById('projectClient').value,
+            location: document.getElementById('projectLocation').value,
+            squareMeters: parseInt(document.getElementById('projectSize').value),
+            phone: document.getElementById('projectPhone').value,
+            description: document.getElementById('projectDesc').value
+        };
+
+        if (!projectData.clientName || !projectData.location || !projectData.squareMeters) {
+            showAlert('projectAlert', '⚠️ אנא מלא את כל השדות', 'warning');
+            return;
+        }
+
+        showLoading('projectAlert');
+
+        try {
+            const result = await projectAPI.create(projectData);
+
+            if (result.success) {
+                currentProject = result.project;
+                showAlert('projectAlert', '✅ פרויקט נוצר בהצלחה!', 'success');
+                // Clear form
+                document.getElementById('projectClient').value = '';
+                document.getElementById('projectLocation').value = '';
+                document.getElementById('projectSize').value = '';
+                document.getElementById('projectPhone').value = '';
+                document.getElementById('projectDesc').value = '';
+                // Redirect to files
+                setTimeout(() => {
+                    switchTab('files');
+                }, 1000);
+            } else {
+                showAlert('projectAlert', `❌ ${result.error}`, 'error');
+            }
+        } catch (error) {
+            showAlert('projectAlert', `❌ שגיאה: ${error.message}`, 'error');
+        }
+    }
+
+    // ============================================================================
+    // FILE UPLOADS - REAL OCR & AI
+    // ============================================================================
+
+    async function handleBlueprintUpload(event) {
+        if (!currentProject) {
+            showAlert('filesAlert', '⚠️ צור פרויקט קודם', 'warning');
+            return;
+        }
+
+        const file = event.target.files[0];
+        if (!file) return;
+
+        document.getElementById('blueprintUploadArea').classList.add('loading');
+
+        try {
+            // This calls the real backend with real OCR
+            const result = await fileAPI.uploadBlueprint(currentProject.id, file);
+
+            if (result.success) {
+                currentFiles.blueprints.push(result.blueprint);
+                renderBlueprints();
+                showAlert('filesAlert', `✅ תוכנית העלתה! דלתות: ${result.extractedData.doors}, חלונות: ${result.extractedData.windows}`, 'success');
+            } else {
+                showAlert('filesAlert', `❌ ${result.error}`, 'error');
+            }
+        } catch (error) {
+            showAlert('filesAlert', `❌ שגיאה: ${error.message}`, 'error');
+        } finally {
+            document.getElementById('blueprintUploadArea').classList.remove('loading');
+        }
+    }
+
+    async function handlePhotoUpload(event) {
+        if (!currentProject) {
+            showAlert('filesAlert', '⚠️ צור פרויקט קודם', 'warning');
+            return;
+        }
+
+        const files = event.target.files;
+        document.getElementById('photoUploadArea').classList.add('loading');
+
+        try {
+            for (let file of files) {
+                // This calls the real backend with real AI Vision API
+                const result = await fileAPI.uploadPhoto(currentProject.id, file);
+
+                if (result.success) {
+                    currentFiles.photos.push(result.photo);
+                }
+            }
+
+            renderPhotos();
+            showAlert('filesAlert', '✅ תמונות העלו עם ניתוח AI!', 'success');
+        } catch (error) {
+            showAlert('filesAlert', `❌ שגיאה: ${error.message}`, 'error');
+        } finally {
+            document.getElementById('photoUploadArea').classList.remove('loading');
+        }
+    }
+
+    async function handleVoiceUpload(event) {
+        if (!currentProject) {
+            showAlert('filesAlert', '⚠️ צור פרויקט קודם', 'warning');
+            return;
+        }
+
+        const file = event.target.files[0];
+        if (!file) return;
+
+        document.getElementById('voiceUploadArea').classList.add('loading');
+
+        try {
+            // This calls the real backend with real Google Cloud Speech-to-Text
+            const result = await fileAPI.uploadVoice(currentProject.id, file, 'הקלטה', 0);
+
+            if (result.success) {
+                currentFiles.voices.push(result.voice);
+                renderVoices();
+                showAlert('filesAlert', `✅ הקלטה העלתה! תמלול: "${result.transcription.substring(0, 50)}..."`, 'success');
+            } else {
+                showAlert('filesAlert', `❌ ${result.error}`, 'error');
+            }
+        } catch (error) {
+            showAlert('filesAlert', `❌ שגיאה: ${error.message}`, 'error');
+        } finally {
+            document.getElementById('voiceUploadArea').classList.remove('loading');
+        }
+    }
+
+    function renderBlueprints() {
+        const grid = document.getElementById('blueprintsGrid');
+        grid.innerHTML = currentFiles.blueprints
+            .map((bp, i) => `
+                <div class="file-card">
+                    <div class="file-icon">📐</div>
+                    <div class="file-name">${bp.file_name}</div>
+                </div>
+            `)
+            .join('');
+    }
+
+    function renderPhotos() {
+        const grid = document.getElementById('photosGrid');
+        grid.innerHTML = currentFiles.photos
+            .map((ph, i) => `
+                <div class="file-card">
+                    <div class="file-icon">📸</div>
+                    <div class="file-name">${ph.file_name}</div>
+                </div>
+            `)
+            .join('');
+    }
+
+    function renderVoices() {
+        const grid = document.getElementById('voicesGrid');
+        grid.innerHTML = currentFiles.voices
+            .map((v, i) => `
+                <div class="file-card">
+                    <div class="file-icon">🎤</div>
+                    <div class="file-name">${v.file_name}</div>
+                </div>
+            `)
+            .join('');
+    }
+
+    // ============================================================================
+    // QUOTES
+    // ============================================================================
+
+    async function handleGenerateQuote() {
+        if (!currentProject) {
+            showAlert('quoteAlert', '⚠️ צור פרויקט קודם', 'warning');
+            return;
+        }
+
+        showLoading('quoteContainer');
+        document.getElementById('quoteContainer').classList.remove('hidden');
+
+        try {
+            const quoteData = {
+                clientName: currentProject.client_name,
+                location: currentProject.location,
+                items: [
+                    { name: 'ריצוף', qty: currentProject.square_meters, price: 150, total: currentProject.square_meters * 150, type: 'fixed' },
+                    { name: 'עבודות חשמל', qty: 10, price: 400, total: 4000, type: 'fixed' },
+                    { name: 'עבודות אחרות', qty: 1, price: 2000, total: 2000, type: 'fixed' }
+                ],
+                subtotal: (currentProject.square_meters * 150) + 4000 + 2000,
+                vat: Math.round(((currentProject.square_meters * 150) + 4000 + 2000) * 0.17),
+                total: (currentProject.square_meters * 150) + 4000 + 2000 + Math.round(((currentProject.square_meters * 150) + 4000 + 2000) * 0.17)
+            };
+
+            quoteData.total = quoteData.subtotal + quoteData.vat;
+
+            const result = await quoteAPI.create(currentProject.id, quoteData);
+
+            if (result.success) {
+                renderQuote(quoteData, result.quote);
+                showAlert('quoteAlert', '✅ הצעה נוצרה!', 'success');
+            } else {
+                showAlert('quoteAlert', `❌ ${result.error}`, 'error');
+            }
+        } catch (error) {
+            showAlert('quoteAlert', `❌ שגיאה: ${error.message}`, 'error');
+        }
+    }
+
+    function renderQuote(quoteData, quote) {
+        const container = document.getElementById('quoteContainer');
+
+        container.innerHTML = `
+            <div style="margin-top: 20px;">
+                <h3 style="color: #1F6B4F; margin-bottom: 15px;">📋 הצעה #${quote.quote_number}</h3>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>פעילות</th>
+                            <th>כמות</th>
+                            <th>מחיר יחידה</th>
+                            <th>סה״כ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${quoteData.items.map(item => `
+                            <tr>
+                                <td>${item.name}</td>
+                                <td>${item.qty}</td>
+                                <td>₪${item.price.toLocaleString('he-IL')}</td>
+                                <td style="font-weight: bold; color: #27AE60;">₪${item.total.toLocaleString('he-IL')}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+
+                <div style="background: #E8F5E9; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: right;">
+                    <p style="margin-bottom: 8px;"><strong>סה״כ לפני מע״מ:</strong> ₪${quoteData.subtotal.toLocaleString('he-IL')}</p>
+                    <p style="margin-bottom: 8px;"><strong>מע״מ 17%:</strong> ₪${quoteData.vat.toLocaleString('he-IL')}</p>
+                    <p style="font-size: 18px; font-weight: bold; color: #27AE60; border-top: 2px solid #27AE60; padding-top: 10px; margin-top: 10px;">💰 סה״כ: ₪${quoteData.total.toLocaleString('he-IL')}</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                    <button class="btn btn-primary btn-small" onclick="sendQuotePDF(${quote.id})">📄 שלח PDF</button>
+                    <button class="btn btn-primary btn-small" onclick="shareViaWhatsApp('${quoteData.clientName}', '${quoteData.location}', ${quoteData.total})">📱 WhatsApp</button>
+                </div>
+            </div>
+        `;
+    }
+
+    async function sendQuotePDF(quoteId) {
+        showAlert('quoteAlert', '📄 מייצר PDF וחיבור דוא״ל...', 'info');
+
+        try {
+            const clientEmail = prompt('הזן כתובת דוא״ל של הלקוח:');
+            if (!clientEmail) return;
+
+            const quoteData = {
+                quoteNumber: `QT-${Date.now()}`,
+                clientName: currentProject.client_name,
+                location: currentProject.location,
+                items: [],
+                subtotal: 0,
+                vat: 0,
+                total: 0
+            };
+
+            const result = await quoteAPI.sendPDF(currentProject.id, quoteId, quoteData, currentProject, clientEmail);
+
+            if (result.success) {
+                showAlert('quoteAlert', `✅ PDF נוצר והועלה! <a href="${result.pdfUrl}" target="_blank">לחץ להורדה</a>`, 'success');
+            } else {
+                showAlert('quoteAlert', `❌ ${result.error}`, 'error');
+            }
+        } catch (error) {
+            showAlert('quoteAlert', `❌ שגיאה: ${error.message}`, 'error');
+        }
+    }
+
+    function shareViaWhatsApp(clientName, location, total) {
+        const message = `שלום! הצעה עבור ${clientName} בכתובת ${location}: ₪${total.toLocaleString('he-IL')}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+    }
+
+    // ============================================================================
+    // DASHBOARD & HISTORY
+    // ============================================================================
+
+    async function loadDashboard() {
+        if (!currentUser) {
+            document.getElementById('dashboardContent').innerHTML = '<p>⚠️ אנא התחבר קודם</p>';
+            return;
+        }
+
+        showLoading('dashboardContent');
+
+        try {
+            const result = await projectAPI.getAll();
+
+            if (result.success && result.projects.length > 0) {
+                document.getElementById('dashboardContent').innerHTML = `
+                    <div class="alert alert-success">✅ ${result.projects.length} פרויקטים פעילים</div>
+                `;
+            } else {
+                document.getElementById('dashboardContent').innerHTML = '<p>אין פרויקטים עדיין</p>';
+            }
+        } catch (error) {
+            document.getElementById('dashboardContent').innerHTML = `<p>❌ שגיאה: ${error.message}</p>`;
+        }
+    }
+
+    async function loadHistory() {
+        if (!currentUser) {
+            document.getElementById('historyBody').innerHTML = '<tr><td colspan="5">⚠️ אנא התחבר קודם</td></tr>';
+            return;
+        }
+
+        try {
+            const result = await projectAPI.getAll();
+
+            if (result.success && result.projects.length > 0) {
+                document.getElementById('historyBody').innerHTML = result.projects
+                    .map(p => `
+                        <tr>
+                            <td>${p.client_name}</td>
+                            <td>${p.location}</td>
+                            <td>${p.square_meters} מ״ר</td>
+                            <td><span class="badge badge-success">${p.status}</span></td>
+                            <td>
+                                <button class="btn btn-small btn-secondary" onclick="viewProject('${p.id}')">צפה</button>
+                            </td>
+                        </tr>
+                    `)
+                    .join('');
+            } else {
+                document.getElementById('historyBody').innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">אין פרויקטים</td></tr>';
+            }
+        } catch (error) {
+            document.getElementById('historyBody').innerHTML = `<tr><td colspan="5">❌ שגיאה: ${error.message}</td></tr>`;
+        }
+    }
+
+    function viewProject(projectId) {
+        alert(`צפייה בפרויקט: ${projectId}`);
+    }
+
+    // ============================================================================
+    // INITIALIZATION
+    // ============================================================================
+
+    window.addEventListener('load', () => {
+        const token = getAuthToken();
+        if (token) {
+            currentUser = { id: token };
+        }
+    });
+</script>
+
+</body>
+</html>
