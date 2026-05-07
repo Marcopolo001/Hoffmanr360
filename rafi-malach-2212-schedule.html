@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>רפי | לו״ז עבודה — מלח 2212</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:     #111;
+  --paper:   #f6f4ef;
+  --white:   #fff;
+  --orange:  #e8621a;
+  --orange2: #fdf0e8;
+  --red:     #b91c1c;
+  --red2:    #fef2f2;
+  --green:   #15803d;
+  --green2:  #f0fdf4;
+  --blue:    #1d4ed8;
+  --blue2:   #eff6ff;
+  --amber:   #b45309;
+  --amber2:  #fffbeb;
+  --gray:    #6b7280;
+  --border:  #e2ddd4;
+  --done-bg: #f0fdf4;
+  --done-border: #bbf7d0;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:15px;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Heebo',sans-serif;padding-bottom:80px;direction:rtl}
+
+/* ─── TOP HEADER ─── */
+.top-bar{
+background:var(--ink);color:#fff;
+padding:16px 16px 14px;
+position:sticky;top:0;z-index:100;
+}
+.top-bar-inner{display:flex;align-items:center;gap:12px;max-width:700px;margin:0 auto}
+.hlogo{width:40px;height:40px;background:var(--orange);border-radius:6px;
+display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
+.htitle{flex:1}
+.htitle h1{font-size:1.1rem;font-weight:900;line-height:1.1}
+.htitle p{font-size:.72rem;color:#888;margin-top:2px;font-family:'IBM Plex Mono',monospace}
+.hbadge{
+background:var(--orange);color:#fff;
+font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:4px;
+font-family:'IBM Plex Mono',monospace;text-align:center;flex-shrink:0;
+}
+
+/* ─── NAV PILLS ─── */
+.week-nav{
+background:var(--white);border-bottom:1px solid var(--border);
+padding:10px 16px;overflow-x:auto;white-space:nowrap;
+position:sticky;top:68px;z-index:99;
+}
+.week-nav a{
+display:inline-block;margin-left:6px;padding:5px 12px;
+border-radius:20px;font-size:.78rem;font-weight:600;
+text-decoration:none;color:var(--gray);background:var(--paper);
+border:1px solid var(--border);transition:all .15s;
+}
+.week-nav a:hover,.week-nav a.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* ─── BUDGET SUMMARY ─── */
+.budget-strip{
+background:var(--ink);color:#fff;
+padding:14px 16px;
+max-width:700px;margin:0 auto;
+}
+.bs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bs-item{text-align:center}
+.bs-val{font-size:1.1rem;font-weight:900;font-family:'IBM Plex Mono',monospace}
+.bs-val.orange{color:var(--orange)}
+.bs-val.red{color:#f87171}
+.bs-val.green{color:#4ade80}
+.bs-val.amber{color:#fbbf24}
+.bs-lbl{font-size:.62rem;color:#666;margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+
+/* ─── RULES BOX ─── */
+.rules-box{
+max-width:700px;margin:14px auto 0;padding:0 14px;
+}
+.rules-inner{
+background:var(--red2);border:1.5px solid #fecaca;
+border-radius:10px;padding:14px 16px;
+}
+.rules-title{font-size:.75rem;font-weight:800;color:var(--red);text-transform:uppercase;
+letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.rule-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;
+border-bottom:1px solid #fecaca;font-size:.83rem;line-height:1.4}
+.rule-item:last-child{border-bottom:none}
+.rule-icon{font-size:1rem;flex-shrink:0;margin-top:1px}
+
+/* ─── WEEK BLOCK ─── */
+.main-content{max-width:700px;margin:0 auto;padding:16px 14px 0}
+.week-block{margin-bottom:28px}
+.week-header{
+display:flex;align-items:center;gap:10px;
+background:var(--orange);color:#fff;
+padding:12px 16px;border-radius:10px 10px 0 0;
+}
+.week-header h2{font-size:1rem;font-weight:900;flex:1}
+.week-dates{font-size:.72rem;opacity:.85;font-family:'IBM Plex Mono',monospace}
+.week-budget-badge{
+background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+border-radius:6px;padding:3px 10px;font-family:'IBM Plex Mono',monospace;
+font-size:.78rem;font-weight:700;flex-shrink:0;
+}
+
+/* ─── DAY CARD ─── */
+.day-card{
+background:var(--white);border:1px solid var(--border);
+border-top:none;
+}
+.day-card:last-child{border-radius:0 0 10px 10px}
+.day-header{
+padding:10px 16px;border-bottom:1px solid var(--border);
+display:flex;align-items:center;gap:10px;cursor:pointer;
+user-select:none;
+}
+.day-name{font-weight:700;font-size:.9rem;flex:1}
+.day-date{font-size:.72rem;color:var(--gray);font-family:'IBM Plex Mono',monospace}
+.day-total{
+font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:600;
+color:var(--orange);background:var(--orange2);
+padding:2px 9px;border-radius:4px;flex-shrink:0;
+}
+.day-toggle{font-size:1rem;color:var(--gray);transition:transform .2s;flex-shrink:0}
+.day-toggle.open{transform:rotate(180deg)}
+.day-tasks{display:none}
+.day-tasks.open{display:block}
+
+/* ─── TASK ROW ─── */
+.task-row{
+padding:12px 16px;border-bottom:1px solid #f5f2ec;
+display:flex;align-items:flex-start;gap:10px;
+}
+.task-row:last-child{border-bottom:none}
+.task-row.blocker{background:var(--red2)}
+.task-row.parallel{background:var(--blue2)}
+.task-row.critical{background:var(--amber2)}
+
+/* Status checkbox */
+.task-check{
+width:22px;height:22px;border-radius:6px;border:2px solid var(--border);
+flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;
+justify-content:center;transition:all .15s;
+}
+.task-check.done{background:var(--green);border-color:var(--green)}
+.task-check.done::after{content:'✓';color:#fff;font-size:.8rem;font-weight:700}
+
+.task-body{flex:1;min-width:0}
+.task-title{font-weight:700;font-size:.88rem;line-height:1.35}
+.task-meta{font-size:.75rem;color:var(--gray);margin-top:3px;line-height:1.4}
+.task-subs{margin-top:5px}
+.task-sub{
+font-size:.78rem;color:var(--gray);padding:2px 0;
+display:flex;align-items:flex-start;gap:6px;
+}
+.task-sub::before{content:'→';color:var(--orange);flex-shrink:0;margin-top:1px}
+.task-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+
+.tag{
+font-size:.65rem;font-weight:600;padding:2px 7px;border-radius:4px;
+font-family:'IBM Plex Mono',monospace;white-space:nowrap;
+}
+.tag-sn{background:#f0ede6;color:var(--gray)}
+.tag-block{background:var(--red2);color:var(--red);border:1px solid #fecaca}
+.tag-parallel{background:var(--blue2);color:var(--blue);border:1px solid #bfdbfe}
+.tag-critical{background:var(--amber2);color:var(--amber);border:1px solid #fde68a}
+.tag-verify{background:var(--green2);color:var(--green);border:1px solid #bbf7d0}
+.tag-noauth{background:#fdf4ff;color:#7c3aed;border:1px solid #e9d5ff}
+
+/* Budget pill */
+.task-budget{
+text-align:center;flex-shrink:0;
+}
+.budget-val{
+font-family:'IBM Plex Mono',monospace;font-size:.82rem;font-weight:600;
+color:var(--orange);background:var(--orange2);
+padding:3px 9px;border-radius:5px;white-space:nowrap;display:block;
+}
+.budget-max{
+font-size:.62rem;color:var(--red);font-family:'IBM Plex Mono',monospace;
+margin-top:2px;text-align:center;font-weight:600;
+}
+.budget-na{
+font-size:.72rem;color:var(--gray);font-family:'IBM Plex Mono',monospace;
+padding:3px 9px;background:#f5f4f0;border-radius:5px;display:block;
+}
+
+/* ─── BLOCKER BANNER ─── */
+.blocker-banner{
+display:flex;align-items:flex-start;gap:8px;
+background:var(--red2);border:1.5px solid #fecaca;
+border-radius:8px;padding:10px 13px;margin:10px 16px;
+font-size:.8rem;color:var(--red);line-height:1.45;
+}
+.blocker-banner strong{font-weight:700}
+
+/* ─── DAILY NOTE ─── */
+.day-note{
+background:#fafaf7;border-top:1px dashed var(--border);
+padding:10px 16px;font-size:.78rem;color:var(--gray);
+line-height:1.55;
+}
+.day-note strong{color:var(--ink)}
+
+/* ─── WEEK SUMMARY ─── */
+.week-summary{
+background:var(--ink);color:#fff;
+border-radius:0 0 10px 10px;
+padding:11px 16px;
+display:flex;justify-content:space-between;align-items:center;
+}
+.ws-label{font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.5px}
+.ws-val{font-family:'IBM Plex Mono',monospace;font-size:.9rem;font-weight:700;color:var(--orange)}
+
+/* ─── SIGNATURE BOX ─── */
+.sig-box{
+background:var(--white);border:1.5px solid var(--orange);
+border-radius:10px;padding:16px;margin-bottom:20px;
+}
+.sig-title{font-size:.75rem;font-weight:800;text-transform:uppercase;
+letter-spacing:1px;color:var(--orange);margin-bottom:10px}
+.sig-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.sig-field{border-top:1.5px solid var(--border);padding-top:6px}
+.sig-field label{font-size:.7rem;color:var(--gray);display:block;margin-bottom:20px}
+
+/* ─── BOTTOM LEGEND ─── */
+.legend{
+max-width:700px;margin:16px auto;padding:0 14px 20px;
+display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.legend-item{
+display:flex;align-items:center;gap:7px;
+font-size:.75rem;color:var(--gray);
+}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* ─── PRINT ─── */
+@media print{
+.week-nav,.top-bar{position:static}
+.day-tasks{display:block!important}
+body{padding-bottom:0;font-size:12px}
+}
+
+/* ─── MOBILE ─── */
+@media(max-width:480px){
+.bs-grid{grid-template-columns:repeat(2,1fr)}
+.week-dates{display:none}
+}
+</style>
+
+</head>
+<body>
+
+<!-- ══ TOP BAR ══ -->
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="hlogo">H</div>
+    <div class="htitle">
+      <h1>רפי — לו״ז עבודה | מלח 2212</h1>
+      <p>שבטי ישראל 51 הרצליה · הופמן 360 · 054-2480322</p>
+    </div>
+    <div class="hbadge">10<br>שבועות</div>
+  </div>
+</div>
+
+<!-- ══ WEEK NAV ══ -->
+
+<div class="week-nav">
+  <a href="#w1" class="active">ש1</a>
+  <a href="#w2">ש2</a>
+  <a href="#w3">ש3</a>
+  <a href="#w4">ש4</a>
+  <a href="#w5">ש5</a>
+  <a href="#w6">ש6</a>
+  <a href="#w7">ש7</a>
+  <a href="#w8">ש8</a>
+  <a href="#w9">ש9</a>
+  <a href="#w10">ש10</a>
+</div>
+
+<!-- ══ BUDGET SUMMARY ══ -->
+
+<div class="budget-strip">
+  <div class="bs-grid">
+    <div class="bs-item">
+      <div class="bs-val orange">₪326,825</div>
+      <div class="bs-lbl">הכנסה ברוטו</div>
+    </div>
+    <div class="bs-item">
+      <div class="bs-val red">₪174,500</div>
+      <div class="bs-lbl">תקרת עלות</div>
+    </div>
+    <div class="bs-item">
+      <div class="bs-val amber">50 ימים</div>
+      <div class="bs-lbl">ימי עבודה</div>
+    </div>
+    <div class="bs-item">
+      <div class="bs-val green">30%+</div>
+      <div class="bs-lbl">יעד רווח</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RULES ══ -->
+
+<div class="rules-box" style="margin-top:14px">
+  <div class="rules-inner">
+    <div class="rules-title">🚫 כללים קשיחים — אסור לחרוג ללא אישור רונן</div>
+    <div class="rule-item"><div class="rule-icon">🔴</div><div><strong>כל חריגה מעל ₪500 מהתקציב הרשום — שיחה לרונן לפני ביצוע</strong></div></div>
+    <div class="rule-item"><div class="rule-icon">🔴</div><div><strong>אין להתחיל יציקה ללא בדיקת שיפועים</strong> + צילום לרונן</div></div>
+    <div class="rule-item"><div class="rule-icon">🔴</div><div><strong>אין לרצף לפני</strong> שריצוף הצף אושר ע״י רונן</div></div>
+    <div class="rule-item"><div class="rule-icon">🔴</div><div><strong>קבלן משנה לא נכנס לשטח</strong> ללא תיאום מוקדם ב-48 שעות</div></div>
+    <div class="rule-item"><div class="rule-icon">🟡</div><div><strong>שינוי של לקוח</strong> — עצור, שלח הודעה לרונן, ממתין לאישור</div></div>
+    <div class="rule-item"><div class="rule-icon">🟡</div><div><strong>גילוי בעיה נסתרת</strong> (צנרת, קרקע, בטון רקוב) — תמונה + שיחה מיידית</div></div>
+    <div class="rule-item"><div class="rule-icon">✅</div><div><strong>תמונות:</strong> לפני ואחרי כל משימה — שליחה ל-WhatsApp רונן</div></div>
+    <div class="rule-item"><div class="rule-icon">✅</div><div><strong>סיום יום:</strong> הודעה קצרה מה בוצע + מה מחר</div></div>
+  </div>
+</div>
+
+<!-- ══ MAIN CONTENT ══ -->
+
+<div class="main-content">
+
+<!-- ════════════════════════════════════════
+     שבוע 1 — פירוק מלא + ביסוס ממ"ד
+════════════════════════════════════════ -->
+
+<div class="week-block" id="w1">
+  <div class="week-header">
+    <h2>שבוע 1 — פירוק מלא + התחלת ממ"ד</h2>
+    <span class="week-dates">5.5 – 9.5</span>
+    <span class="week-budget-badge">₪49,295</span>
+  </div>
+
+  <!-- יום א -->
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום א׳</div>
+      <div class="day-date">5.5.2025</div>
+      <div class="day-total">₪11,475</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="blocker-banner">
+        <span>🔴</span>
+        <div><strong>לפני הכל:</strong> לוודא מכולות מאושרות בעירייה (סעיף 17). בלי מכולה — אין היכן לזרוק. לסדר הבקשה יום לפני.</div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק דק קיים — 45 מ"ר (סעיף 1)</div>
+          <div class="task-meta">2 פועלים + רפי | כולל פינוי מלא למכולה</div>
+          <div class="task-subs">
+            <div class="task-sub">להוריד כל לוחות הדק כולל שלד</div>
+            <div class="task-sub">לפנות הכל למכולה — לא להשאיר שום דבר</div>
+            <div class="task-sub">צילום לפני + אחרי</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#1</span>
+            <span class="tag tag-verify">📸 לפני+אחרי</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪7,875</span>
+          <span class="budget-max">מקס׳ ₪7,875</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מכולות פסולת × 2 (סעיף 17)</div>
+          <div class="task-meta">להזמין מראש | לוודא מיקום + אישור</div>
+          <div class="task-subs">
+            <div class="task-sub">מכולה 1 — קדמי | מכולה 2 — אחורי</div>
+            <div class="task-sub">לשמור על מעבר לרכבים</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#17</span>
+            <span class="tag tag-critical">⚠️ אישור עירייה</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪3,600</span>
+          <span class="budget-max">קשיח</span>
+        </div>
+      </div>
+      <div class="day-note">
+        <strong>יעד יום א׳:</strong> כל הדק מפורק ומפונה. שטח פנוי לחלוטין לעבודות קרקע. לצלם את השטח הפנוי בסוף היום.
+      </div>
+    </div>
+  </div>
+
+  <!-- יום ב -->
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום ב׳</div>
+      <div class="day-date">6.5.2025</div>
+      <div class="day-total">₪13,097</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק ריצוף כניסה — 32 מ"ר (סעיף 2)</div>
+          <div class="task-meta">2 פועלים | שימוש בסכין רצפה + פטיש</div>
+          <div class="task-subs">
+            <div class="task-sub">לשמור על צינורות קיימים — לא לשבור!</div>
+            <div class="task-sub">לאתר ולסמן כל נקודת אינסטלציה</div>
+            <div class="task-sub">פינוי שברים למכולה</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#2</span>
+            <span class="tag tag-block">🔴 לא לפגוע בצנרת</span>
+            <span class="tag tag-verify">📸 כל הצנרת החשופה</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪5,280</span>
+          <span class="budget-max">מקס׳ ₪5,280</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק מסגרות בטון חלונות (סעיף 7)</div>
+          <div class="task-meta">כולל פירוק משקופים והלבשות</div>
+          <div class="task-subs">
+            <div class="task-sub">לשמור על מסגרות שניתן לשמור</div>
+            <div class="task-sub">לסמן מה יוחלף ומה נשאר</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#7</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪1,200</span>
+          <span class="budget-max">מקס׳ ₪1,200</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק דלתות פנים + לבני זכוכית (סעיפים 13,14)</div>
+          <div class="task-meta">לשמור את הדלתות הצידה — לא לשבור</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#13 #14</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪750</span>
+          <span class="budget-max">מקס׳ ₪750</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק מקלחון חוץ (סעיף 6)</div>
+          <div class="task-meta">לשמור אביזרים שניתן לעשות בהם שימוש חוזר</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#6</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪350</span>
+          <span class="budget-max">מקס׳ ₪350</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק מתלה כביסה + סככה קדמית (סעיפים 11,12)</div>
+          <div class="task-meta">פינוי מלא</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#11 #12</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪700</span>
+          <span class="budget-max">מקס׳ ₪700</span>
+        </div>
+      </div>
+      <div class="day-note">
+        <strong>סיום יום ב׳:</strong> צלם את כל האזורים עם צנרת חשופה. שלח תמונות לרונן. לרשום כל חריגה שמצאת.
+      </div>
+    </div>
+  </div>
+
+  <!-- יום ג -->
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום ג׳</div>
+      <div class="day-date">7.5.2025</div>
+      <div class="day-total">₪9,817</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="blocker-banner">
+        <span>⚠️</span>
+        <div><strong>מטבח חוץ:</strong> לפני פירוק — לוודא שחשמלאי ניתק את כל הכבלים. לא לפרק בלי אישור חשמלאי!</div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק פרגולה קיימת ביחידה — 21 מ"ר (סעיף 9)</div>
+          <div class="task-meta">על גג היחידה | 2 פועלים + ביטחון</div>
+          <div class="task-subs">
+            <div class="task-sub">לבדוק שלמות הגג אחרי הפירוק</div>
+            <div class="task-sub">לצלם הגג לפני ואחרי</div>
+            <div class="task-sub">פינוי כל החומר למטה ולמכולה</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#9</span>
+            <span class="tag tag-verify">📸 גג לפני+אחרי</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪4,620</span>
+          <span class="budget-max">מקס׳ ₪4,620</span>
+        </div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פירוק מטבח חוץ קדמי+אחורי (סעיף 5)</div>
+          <div class="task-meta">⚠️ לשמור על מוצרי חשמל קיימים — ניתוק ע״י חשמלאי בלבד!</div>
+          <div class="task-subs">
+            <div class="task-sub">לאחסן מוצרי חשמל בצד מכוסה ומוגן</div>
+            <div class="task-sub">לסמן כל חיבור חשמלי לפני הניתוק</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#5</span>
+            <span class="tag tag-block">🔴 חשמלאי קודם</span>
+            <span class="tag tag-noauth">🔌 לא בלי ניתוק</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪522</span>
+          <span class="budget-max">מקס׳ ₪522</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">הריסת בטון לאדנית כניסה — 9 מ"ר (סעיף 3)</div>
+          <div class="task-meta">שימוש בגריסאן | פינוי שברים</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#3</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪3,600</span>
+          <span class="budget-max">מקס׳ ₪3,600</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">הריסת בטון אדנית לאורך היחידה — 4 מ"ר (סעיף 4)</div>
+          <div class="task-meta">פינוי שברים למכולה</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#4</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪1,600</span>
+          <span class="budget-max">מקס׳ ₪1,600</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- יום ד -->
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום ד׳ — ממ"ד יום 1</div>
+      <div class="day-date">8.5.2025</div>
+      <div class="day-total">₪10,397 + ממ"ד</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="blocker-banner">
+        <span>🔴</span>
+        <div><strong>חגורת בטון קודם!</strong> לפני פירוק חומה בית↔שצ״פ — חייבים לצקת חגורה קושרת. בלי חגורה = סכנת קריסה = עצור!</div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">יציקת חגורת בטון קושרת → פירוק חומה בית↔שצ"פ (סעיף 10)</div>
+          <div class="task-meta">8.25 מ"א | שלב א: יציקה → ייבוש → פירוק</div>
+          <div class="task-subs">
+            <div class="task-sub">יציקת חגורה — ייבוש 24 שעות מינימום</div>
+            <div class="task-sub">אחרי ייבוש: פירוק החומה בזהירות</div>
+            <div class="task-sub">פינוי שברי בלוקים למכולה</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#10</span>
+            <span class="tag tag-block">🔴 סדר קשיח</span>
+            <span class="tag tag-verify">📸 חגורה לפני פירוק</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪5,197</span>
+          <span class="budget-max">מקס׳ ₪5,197</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">הרחבת דלת חד"ר רחצה 15 ס"מ (סעיף 15)</div>
+          <div class="task-meta">כולל הכנה לגליפים | טרם תומחר — לדווח עלות לרונן לפני</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#15</span>
+            <span class="tag tag-noauth">מחיר לאישור</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-na">TBD</span>
+          <span class="budget-max">⚠️ לאשר עם רונן</span>
+        </div>
+      </div>
+      <div class="task-row blocker" style="border-top:2px solid #fde68a">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ממ"ד — יום 1: חפירה והכנת תת-קרקע (סעיף 26)</div>
+          <div class="task-meta">⚠️ רק אם יש אישור מהנדס + עירייה בידיים!</div>
+          <div class="task-subs">
+            <div class="task-sub">חפירה לפי עומק שנקבע במפרט מהנדס</div>
+            <div class="task-sub">פינוי עפר לאזור מאוחסן בצד</div>
+            <div class="task-sub">בדיקת קרקע — לדווח לרונן אם מוצאים מפתיע</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#26</span>
+            <span class="tag tag-block">🔴 אישור מהנדס</span>
+            <span class="tag tag-critical">ריפוי 21 יום</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪5,200</span>
+          <span class="budget-max">חלק מ-₪19,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- יום ה -->
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום ה׳ — ממ"ד יום 2</div>
+      <div class="day-date">9.5.2025</div>
+      <div class="day-total">₪14,400</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ממ"ד — יום 2: מצע סוג א׳ + הידוק מבוקר</div>
+          <div class="task-meta">שכבת מצע + הידוק מכני + בדיקת פילוס</div>
+          <div class="task-subs">
+            <div class="task-sub">מצע סוג א׳ — 20 ס"מ + הידוק מכני</div>
+            <div class="task-sub">לבדוק פילוס עם פלס לפני הברזל</div>
+            <div class="task-sub">כבילת קוברה תחת הבטון — לתאם עם חשמלאי</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#26</span>
+            <span class="tag tag-parallel">⚡ קוברה עם חשמלאי</span>
+            <span class="tag tag-verify">📸 מצע לפני ברזל</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪3,800</span>
+          <span class="budget-max">חלק מ-₪19,000</span>
+        </div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ממ"ד — יום 2 המשך: שלד ברזל + רשת</div>
+          <div class="task-meta">לפי מפרט מהנדס — לא לסטות!</div>
+          <div class="task-subs">
+            <div class="task-sub">ברזל 12 מ"מ + רשת תייל לפי תכנית</div>
+            <div class="task-sub">עוגני עיגון לממ"ד — לפי מפרט יצרן</div>
+            <div class="task-sub">מיקום ועומק עוגנים — לאשר עם מהנדס</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#26</span>
+            <span class="tag tag-block">🔴 מפרט מהנדס בלבד</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪4,800</span>
+          <span class="budget-max">חלק מ-₪19,000</span>
+        </div>
+      </div>
+      <div class="day-note">
+        <strong>🔴 מה שלא עשינו השבוע:</strong> ממשיך שבוע הבא. הממ"ד הוא הלב של הפרויקט — ריפוי 21 יום מתחיל מיום היציקה. ככל שנצוק מוקדם יותר — הפרויקט יסתיים מוקדם יותר.
+      </div>
+    </div>
+  </div>
+
+  <div class="week-summary">
+    <div>
+      <div class="ws-label">תקציב שבוע 1</div>
+      <div class="ws-val">₪49,295 + ממ"ד</div>
+    </div>
+    <div style="text-align:left">
+      <div class="ws-label">מה חייב להיות מוכן</div>
+      <div style="font-size:.78rem;color:#ccc">כל הפירוק ✓ | חגורה יצוקה ✓ | ממ"ד בהכנה ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     שבוע 2 — ממ"ד יציקה + תשתיות
+════════════════════════════════════════ -->
+
+<div class="week-block" id="w2">
+  <div class="week-header">
+    <h2>שבוע 2 — יציקת ממ"ד + תשתיות תת-קרקעיות</h2>
+    <span class="week-dates">12.5 – 16.5</span>
+    <span class="week-budget-badge">₪52,420</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום א׳-ב׳ — ממ"ד: יציקה</div>
+      <div class="day-date">12-13.5.2025</div>
+      <div class="day-total">₪9,900</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="blocker-banner">
+        <span>🔴</span>
+        <div><strong>יום היציקה — הכי חשוב בפרויקט!</strong> מהרגע שיוצקים — 21 יום ריפוי. אין דרך חזרה. לוודא שכל הצנרת (קוברה) במקום לפני הבטון.</div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ממ"ד — יציקת בטון B30 (סעיף 26)</div>
+          <div class="task-meta">≈8 מ"ק בטון | ריפוי מבוקר 21 יום מהיום!</div>
+          <div class="task-subs">
+            <div class="task-sub">לוודא קוברה חשמל + קוברה אינסטלציה בפנים</div>
+            <div class="task-sub">לצקת B30 — לא להחליף לאיכות נמוכה יותר</div>
+            <div class="task-sub">לכסות בניילון לחות — לרטב פעמיים ביום שבוע!</div>
+            <div class="task-sub">צילום לפני הבטון + אחרי + מספר אישור מכונית</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#26</span>
+            <span class="tag tag-block">🔴 B30 בלבד</span>
+            <span class="tag tag-critical">⏱ 21 יום ריפוי</span>
+            <span class="tag tag-verify">📸 לפני+במהלך+אחרי</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪5,500</span>
+          <span class="budget-max">חלק מ-₪19,000</span>
+        </div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ממ"ד — איטום HDPE + עוגני עיגון (סעיף 26)</div>
+          <div class="task-meta">אחרי ייבוש 48 שעות ראשונות</div>
+          <div class="task-subs">
+            <div class="task-sub">איטום HDPE + הגנה מכנית על הבטון</div>
+            <div class="task-sub">פינוי עפר עודף + ניקיון אזור</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#26</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪3,000</span>
+          <span class="budget-max">חלק מ-₪19,000</span>
+        </div>
+      </div>
+      <div class="task-row" style="border-top:2px solid var(--border)">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">בדיקת צנרת יחידת דיור (סעיף 40)</div>
+          <div class="task-meta">בדיקת לחץ + ויזואלית — לעשות בזמן שהממ"ד מתייבש</div>
+          <div class="task-subs">
+            <div class="task-sub">לצלם כל ממצא ולשלוח לרונן</div>
+            <div class="task-sub">לרשום כל בעיה שמגלים</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#40</span>
+            <span class="tag tag-parallel">🔀 מקביל לממ"ד</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪600</span>
+          <span class="budget-max">מקס׳ ₪600</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום ג׳-ה׳ — תשתיות תת-קרקעיות</div>
+      <div class="day-date">14-16.5.2025</div>
+      <div class="day-total">₪43,320</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="blocker-banner">
+        <span>🔴</span>
+        <div><strong>עכשיו או לעולם לא!</strong> ביוב + כבילות חשמל תת-קרקעיות חייבות להיות מוכנות לפני כל יציקה. אחרי יציקה — אין דרך לחפור.</div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">החלפת צינור ביוב בכניסה (סעיף 38) — קבל"מ אינסטלציה</div>
+          <div class="task-meta">חשיפה + החלפה + חיבור | לפני יציקת מדרגות!</div>
+          <div class="task-subs">
+            <div class="task-sub">לוודא שקבלן האינסטלציה מאשר לפני שמכסים</div>
+            <div class="task-sub">צילום צינור חדש לפני כיסוי</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#38</span>
+            <span class="tag tag-block">🔴 לפני יציקת כניסה</span>
+            <span class="tag tag-parallel">קבל"מ</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪2,800</span>
+          <span class="budget-max">מקס׳ ₪2,800</span>
+        </div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">כבילה תת-קרקעית — עמודונים × 12 + עמודים × 4 (סעיפים 45,47) — קבל"מ חשמל</div>
+          <div class="task-meta">⚠️ חייב לפני ריצוף צף! כבל מוביל תחת הקרקע</div>
+          <div class="task-subs">
+            <div class="task-sub">חפירת תעלות לכבל לפי תכנית חשמל</div>
+            <div class="task-sub">להשאיר קצות כבל בולטים ומסומנים</div>
+            <div class="task-sub">צילום תעלות לפני כיסוי</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#45 #47</span>
+            <span class="tag tag-block">🔴 לפני ריצוף צף</span>
+            <span class="tag tag-parallel">קבל"מ חשמל</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪6,720</span>
+          <span class="budget-max">מקס׳ ₪6,720</span>
+        </div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">דוקרנים × 35 — כבילה תת-קרקעית (סעיף 46) — קבל"מ חשמל</div>
+          <div class="task-meta">לפי תכנית חשמל | מקביל לעמודים</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#46</span>
+            <span class="tag tag-block">🔴 לפני ריצוף צף</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪14,700</span>
+          <span class="budget-max">מקס׳ ₪14,700</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מערכת השקייה — תשתית 2 קווים (סעיף 29)</div>
+          <div class="task-meta">מקביל לכבילות חשמל | צנרת + ברז כדורי</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#29</span>
+            <span class="tag tag-parallel">🔀 מקביל</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪5,000</span>
+          <span class="budget-max">מקס׳ ₪5,000</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">תעלת ניקוז לאורך היחידה — 2.6 מ"א (סעיף 37)</div>
+          <div class="task-meta">לברר עם רונן לאן מנקזים לפני חפירה!</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#37</span>
+            <span class="tag tag-critical">⚠️ כיוון ניקוז לאישור</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪3,120</span>
+          <span class="budget-max">מקס׳ ₪3,120</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">שרשורי × 12 (סעיף 33)</div>
+          <div class="task-meta">לפי תכנית | מקביל לתשתיות</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#33</span>
+            <span class="tag tag-parallel">🔀 מקביל</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪1,800</span>
+          <span class="budget-max">מקס׳ ₪1,800</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ברז גן × 3 (סעיף 32) + אדניות חיבור מים (30,31)</div>
+          <div class="task-meta">כולל חיבור לקו קיים</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#30 #31 #32</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪5,850</span>
+          <span class="budget-max">מקס׳ ₪5,850</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="week-summary">
+    <div>
+      <div class="ws-label">תקציב שבוע 2</div>
+      <div class="ws-val">₪52,420</div>
+    </div>
+    <div style="text-align:left">
+      <div class="ws-label">מה חייב להיות מוכן</div>
+      <div style="font-size:.78rem;color:#ccc">ממ"ד יצוק ✓ | כל כבילות תת-ק׳ ✓ | ביוב ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     שבועות 3-4 — בניה ויציקות
+════════════════════════════════════════ -->
+
+<div class="week-block" id="w3">
+  <div class="week-header">
+    <h2>שבועות 3-4 — בניה, יציקות ואינסטלציה</h2>
+    <span class="week-dates">19.5 – 30.5</span>
+    <span class="week-budget-badge">₪65,270</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">ש3 יום א׳-ג׳ — מדרגות + חומה</div>
+      <div class="day-date">19-21.5.2025</div>
+      <div class="day-total">₪24,400</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מדרגות כניסה × 3 (סעיף 18)</div>
+          <div class="task-meta">145×45 / 195×45 / 295×45 ס"מ | ייבוש 3 ימים!</div>
+          <div class="task-subs">
+            <div class="task-sub">לבדוק שיפוע ניקוז לפני יציקה</div>
+            <div class="task-sub">מדרגה 3 — להשאיר מקום לאדנית</div>
+            <div class="task-sub">לא לרצף לפני אישור רונן</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#18</span>
+            <span class="tag tag-critical">⏱ 3 יום ייבוש</span>
+            <span class="tag tag-verify">📸 לפני יציקה</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪9,000</span>
+          <span class="budget-max">מקס׳ ₪9,000</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מדרגות שצ"פ × 3 (סעיף 20)</div>
+          <div class="task-meta">690×30 | עפר + בסיס + יציקה</div>
+          <div class="task-subs">
+            <div class="task-sub">עפר + בסיס + יציקה</div>
+            <div class="task-sub">לוודא שיפוע תקני</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#20</span>
+            <span class="tag tag-critical">⏱ 3 יום ייבוש</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪9,000</span>
+          <span class="budget-max">מקס׳ ₪9,000</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">בניית חומה המשכית שצ"פ — 3.5 מ"א (סעיף 22)</div>
+          <div class="task-meta">חפירה + יסוד B20 + עמודי חיזוק + ברזל + גמר</div>
+          <div class="task-subs">
+            <div class="task-sub">גובה חומה = גובה חומה קיימת בדיוק</div>
+            <div class="task-sub">לצלם ולאשר גובה עם רונן לפני גמר</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#22</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪6,400</span>
+          <span class="budget-max">מקס׳ ₪6,400</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">ש3 יום ד׳-ה׳ + ש4 — רמפות, מדרגות אחוריות, מזגנים</div>
+      <div class="day-date">22.5 – 30.5.2025</div>
+      <div class="day-total">₪40,870</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">רמפת כניסה 1.8×1 + מאחז יד (סעיף 19)</div>
+          <div class="task-meta">⚠️ מאחז יד — חובה על פי תקן נגישות!</div>
+          <div class="task-subs">
+            <div class="task-sub">שיפוע תקני — לבדוק עם מד שיפוע</div>
+            <div class="task-sub">שוליים נגד נפילה בשני צדדים</div>
+            <div class="task-sub">מאחז יד — חובה, לא אופציה</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#19</span>
+            <span class="tag tag-block">🔴 מאחז יד חובה</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪2,800</span>
+          <span class="budget-max">מקס׳ ₪2,800</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">רמפת שצ"פ 1.4×1.5 (סעיף 21)</div>
+          <div class="task-meta">שיפוע תקני — לאשר עם מד</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#21</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪2,800</span>
+          <span class="budget-max">מקס׳ ₪2,800</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מדרגות אחוריות × 2 + רמפה אחורית (סעיפים 23,24)</div>
+          <div class="task-meta">200×30 ס"מ | כולל עבודת חיפוי</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#23 #24</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪5,700</span>
+          <span class="budget-max">מקס׳ ₪5,700</span>
+        </div>
+      </div>
+      <div class="task-row parallel">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">העתקת מנועי מזגנים לגג × 4 (סעיף 39) — קבל"מ מיזוג</div>
+          <div class="task-meta">⚠️ חייב לפני ריצוף צף! צנרת מתחת לריצוף</div>
+          <div class="task-subs">
+            <div class="task-sub">גישטל על גג הבית מעל המטבח</div>
+            <div class="task-sub">צנרת חדשה תחת הריצוף הצף</div>
+            <div class="task-sub">לאשר מסלול צנרת לפני כיסוי</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#39</span>
+            <span class="tag tag-block">🔴 לפני ריצוף צף</span>
+            <span class="tag tag-parallel">קבל"מ מיזוג</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪10,800</span>
+          <span class="budget-max">מקס׳ ₪10,800</span>
+        </div>
+      </div>
+      <div class="task-row parallel">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מים מטבחי חוץ × 2 + אטמור (סעיף 34) — קבל"מ אינסטלציה</div>
+          <div class="task-meta">צנרת חם+קר לכל מטבח חוץ</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#34</span>
+            <span class="tag tag-parallel">קבל"מ</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪2,800</span>
+          <span class="budget-max">מקס׳ ₪2,800</span>
+        </div>
+      </div>
+      <div class="task-row parallel">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מים + ניקוז מקלחון חוץ (סעיפים 35,36)</div>
+          <div class="task-meta">נקז רצפה + צנרת + שיפוע לשצ"פ</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#35 #36</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪3,200</span>
+          <span class="budget-max">מקס׳ ₪3,200</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">סגירת זכוכית במקום לבני זכוכית (סעיף 27)</div>
+          <div class="task-meta">4 לבנות | בתיאום עם אלומיניום</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#27</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪800</span>
+          <span class="budget-max">מקס׳ ₪800</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-summary">
+    <div>
+      <div class="ws-label">תקציב ש3-4</div>
+      <div class="ws-val">₪65,270</div>
+    </div>
+    <div style="text-align:left">
+      <div class="ws-label">חייב להיות מוכן</div>
+      <div style="font-size:.78rem;color:#ccc">כל יציקות ✓ | מזגנים ✓ | ביוב ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     שבוע 5 — איטום + מדה משופעת
+════════════════════════════════════════ -->
+
+<div class="week-block" id="w5">
+  <div class="week-header" style="background:#15803d">
+    <h2>שבוע 5 — איטום + מדה משופעת (שלב קריטי)</h2>
+    <span class="week-dates">2.6 – 6.6</span>
+    <span class="week-budget-badge">₪15,810</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום א׳-ג׳ — מדה משופעת 100 מ"ר</div>
+      <div class="day-date">2-4.6.2025</div>
+      <div class="day-total">₪11,000</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="blocker-banner">
+        <span>🔴</span>
+        <div><strong>חייב 5 ימי ייבוש לפני ריצוף!</strong> מדה יצוקה ביום א׳ ש5 = ריצוף לא לפני יום א׳ ש6. לא לקצר את הייבוש.</div>
+      </div>
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מדה משופעת מתחת לריצוף צף — 100 מ"ר (סעיף 71)</div>
+          <div class="task-meta">יציקת בטון + שיפועים לניקוז + החלקה</div>
+          <div class="task-subs">
+            <div class="task-sub">לבדוק שיפוע בכל נקודה לפני + אחרי יציקה</div>
+            <div class="task-sub">לוודא שמכוסה כל השטח — אין "בורות"</div>
+            <div class="task-sub">ייבוש 5 ימים מינימום — לסגור שטח!</div>
+            <div class="task-sub">צילום שיפועים עם מד — לשלוח לרונן</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#71</span>
+            <span class="tag tag-block">🔴 5 יום ייבוש</span>
+            <span class="tag tag-verify">📸 שיפוע לפני + אחרי</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪11,000</span>
+          <span class="budget-max">מקס׳ ₪11,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">יום ד׳-ה׳ — איטום + סילר</div>
+      <div class="day-date">5-6.6.2025</div>
+      <div class="day-total">₪4,810</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row blocker">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">איטום מלא חדר רחצה יחידה עדי (סעיף 74)</div>
+          <div class="task-meta">3 שכבות + בד חיזוק + בדיקת מים 48 שעות!</div>
+          <div class="task-subs">
+            <div class="task-sub">שכבה 1: ביטומן | שכבה 2: בד חיזוק | שכבה 3: פוליאוריטן</div>
+            <div class="task-sub">בפינות ומעברי צנרת — בד חיזוק חובה</div>
+            <div class="task-sub">48 שעות מים — לבדוק ירידת מפלס</div>
+            <div class="task-sub">🔴 אין לרצף לפני אישור רונן על בדיקת מים</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#74</span>
+            <span class="tag tag-block">🔴 48שע בדיקת מים</span>
+            <span class="tag tag-noauth">לא לרצף בלי אישור</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪3,900</span>
+          <span class="budget-max">מקס׳ ₪3,900</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">סילר + כוחלה אבני לקט — 14 מ"ר (סעיפים 72,73)</div>
+          <div class="task-meta">ניקוי + 2 שכבות סילר + כוחלה</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#72 #73</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪910</span>
+          <span class="budget-max">מקס׳ ₪910</span>
+        </div>
+      </div>
+      <div class="day-note">
+        <strong>סוף שבוע 5 = נקודת ציון!</strong> לפני שממשיכים לריצוף, רונן בודק: שיפועים ✓ | איטום ✓ | ביוב ✓ | כבילות ✓ | מזגנים ✓
+      </div>
+    </div>
+  </div>
+
+  <div class="week-summary">
+    <div><div class="ws-label">תקציב שבוע 5</div><div class="ws-val">₪15,810</div></div>
+    <div style="text-align:left"><div class="ws-label">מה חייב לפני ריצוף</div><div style="font-size:.78rem;color:#ccc">איטום ✓ | מדה ✓ | ביוב ✓ | כבלים ✓</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     שבועות 6-8 — ריצוף וחיפוי
+════════════════════════════════════════ -->
+
+<div class="week-block" id="w6">
+  <div class="week-header" style="background:#1d4ed8">
+    <h2>שבועות 6-8 — ריצוף וחיפוי (הפרק הרווחי!)</h2>
+    <span class="week-dates">9.6 – 27.6</span>
+    <span class="week-budget-badge">₪126,720</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">ש6 — ריצוף צף 100 מ"ר + ריצוף רגיל</div>
+      <div class="day-date">9-13.6.2025</div>
+      <div class="day-total">₪49,600</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="blocker-banner">
+        <span>✅</span>
+        <div><strong>הפרק הרווחי ביותר — מרווח 59%!</strong> לא לאפשר לקבלני משנה לגעת בריצוף הזה. רפי + צוות בלבד.</div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ריצוף צף 120×60 — 100 מ"ר (סעיף 53)</div>
+          <div class="task-meta">על פדים/פלסים + פילוס | 5-6 ימי עבודה</div>
+          <div class="task-subs">
+            <div class="task-sub">לאשר דגם ריצוף עם לקוח לפני הזמנה</div>
+            <div class="task-sub">לבדוק כיול ופילוס כל 5 מ"ר</div>
+            <div class="task-sub">לשמור 10% עודפי ריצוף לתיקונים עתידיים</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#53</span>
+            <span class="tag tag-critical">⚠️ אישור דגם לפני הזמנה</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪40,000</span>
+          <span class="budget-max">מקס׳ ₪40,000</span>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ריצוף רגיל 120×60 — כניסה+אחורי+רמפה — 30 מ"ר (סעיף 52)</div>
+          <div class="task-meta">הדבקה + פוגות + חיתוכים</div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#52</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-val">₪9,600</span>
+          <span class="budget-max">מקס׳ ₪9,600</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">ש7 — שלח+רום מדרגות + חיפוי קירות</div>
+      <div class="day-date">16-20.6.2025</div>
+      <div class="day-total">₪44,890</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">שלח מדרגות כניסה × 3 (סעיף 58)</div>
+          <div class="task-meta">145/195/295 ס"מ | מוכנות עם קנט 7 | לא כולל אבן</div>
+          <div class="task-tags"><span class="tag tag-sn">#58</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪8,400</span><span class="budget-max">מקס׳ ₪8,400</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">רום מדרגות כניסה — אריח שחור × 3 (סעיף 59)</div>
+          <div class="task-meta">חיתוך + הדבקה</div>
+          <div class="task-tags"><span class="tag tag-sn">#59</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪1,650</span><span class="budget-max">מקס׳ ₪1,650</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">שלח+רום מדרגות אחוריות × 2 (סעיף 60)</div>
+          <div class="task-meta">200×30 ס"מ | לא כולל אבן</div>
+          <div class="task-tags"><span class="tag tag-sn">#60</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪1,900</span><span class="budget-max">מקס׳ ₪1,900</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ריצוף מדרגות שצ"פ שלח+רום × 3 (סעיף 61)</div>
+          <div class="task-meta">690×30 ס"מ</div>
+          <div class="task-tags"><span class="tag tag-sn">#61</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪4,350</span><span class="budget-max">מקס׳ ₪4,350</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">שלח+רום מדרגות יחידת בית × 2 (סעיף 64)</div>
+          <div class="task-meta">3.05×0.3 מ׳</div>
+          <div class="task-tags"><span class="tag tag-sn">#64</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪3,000</span><span class="budget-max">מקס׳ ₪3,000</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ריצוף רמפה שצ"פ בשיפוע (סעיף 62)</div>
+          <div class="task-meta">1.4×1.5 מ׳</div>
+          <div class="task-tags"><span class="tag tag-sn">#62</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪640</span><span class="budget-max">מקס׳ ₪640</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">חיפוי קיר כניסה באבן פראית — 11 מ"ר (סעיף 65)</div>
+          <div class="task-meta">אספקה + הדבקה</div>
+          <div class="task-tags"><span class="tag tag-sn">#65</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪7,150</span><span class="budget-max">מקס׳ ₪7,150</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">חיפוי גב מקלחון חוץ — אבן פראית 3 מ"ר (סעיף 67)</div>
+          <div class="task-meta">אספקה + הדבקה</div>
+          <div class="task-tags"><span class="tag tag-sn">#67</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪1,950</span><span class="budget-max">מקס׳ ₪1,950</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">אזור ישיבה שצ"פ — בזלת על סומסום 2.45×2.05 (סעיף 63)</div>
+          <div class="task-meta">בסיס סומסום + אספקה + הנחה</div>
+          <div class="task-tags"><span class="tag tag-sn">#63</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪4,900</span><span class="budget-max">מקס׳ ₪4,900</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פרקט חדר ארונות עדי — 6 מ"ר (סעיף 70)</div>
+          <div class="task-meta">אחרי איטום בלבד | פירוק קיים + התקנה חדש</div>
+          <div class="task-tags"><span class="tag tag-sn">#70</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪1,680</span><span class="budget-max">מקס׳ ₪1,680</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">ש8 — חומות, פאנלים, גדר, גמרים</div>
+      <div class="day-date">23-27.6.2025</div>
+      <div class="day-total">₪32,230</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">חיפוי חומה לאורך השטח — 50 מ"ר שליכט (סעיף 66)</div>
+          <div class="task-meta">⚠️ גוון שליכט לאשר עם לקוח לפני ביצוע!</div>
+          <div class="task-subs">
+            <div class="task-sub">להציג 3 גוונים ללקוח — לאשר בכתב</div>
+            <div class="task-sub">אם בוחרים אבן פראית — +₪22,500 (לאשר עם רונן)</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#66</span>
+            <span class="tag tag-noauth">גוון לאישור לקוח</span>
+          </div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪10,000</span><span class="budget-max">מקס׳ ₪10,000 לשליכט</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">טיפול חומה סביב — סיתות+טיוח+שליכט (סעיף 57)</div>
+          <div class="task-meta">מערכת שלמה | לאשר קבלן שליכט עם רונן</div>
+          <div class="task-tags"><span class="tag tag-sn">#57</span><span class="tag tag-noauth">קבלן לאישור</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪15,000</span><span class="budget-max">מקס׳ ₪15,000</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">פאנלים חוץ סביב הבית — 40 מ"א (סעיף 54)</div>
+          <div class="task-tags"><span class="tag tag-sn">#54</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪6,800</span><span class="budget-max">מקס׳ ₪6,800</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">צביעת חומות חוץ — 20 מ"ר (סעיף 55)</div>
+          <div class="task-meta">הכנה + יסוד + 2 שכבות שליכט | גוון לאשר!</div>
+          <div class="task-tags"><span class="tag tag-sn">#55</span><span class="tag tag-noauth">גוון לאישור</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪4,000</span><span class="budget-max">מקס׳ ₪4,000</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">גדר חצר אחורית — 3 מ"א (סעיף 56)</div>
+          <div class="task-meta">בלוקים + טייח + גמר | גובה ~1.5 מ׳</div>
+          <div class="task-tags"><span class="tag tag-sn">#56</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪5,700</span><span class="budget-max">מקס׳ ₪5,700</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-summary">
+    <div><div class="ws-label">תקציב ש6-8</div><div class="ws-val">₪126,720</div></div>
+    <div style="text-align:left"><div class="ws-label">הפרק הרווחי ביותר</div><div style="font-size:.78rem;color:#4ade80">מרווח 59% — לשמור על לוח!</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     שבועות 9-10 — חשמל גמרים + מסירה
+════════════════════════════════════════ -->
+
+<div class="week-block" id="w9">
+  <div class="week-header" style="background:#374151">
+    <h2>שבועות 9-10 — חשמל גמרים + מסירה</h2>
+    <span class="week-dates">30.6 – 11.7</span>
+    <span class="week-budget-badge">₪19,140</span>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">ש9 — חשמל גמרים + אדניות</div>
+      <div class="day-date">30.6 – 4.7.2025</div>
+      <div class="day-total">₪12,840</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row parallel">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">תאורת קיר מפוזרת × 13 (סעיף 48) — קבל"מ חשמל</div>
+          <div class="task-meta">חציבה + צינור + קופסה + כבילה | לא כולל גוף</div>
+          <div class="task-tags"><span class="tag tag-sn">#48</span><span class="tag tag-parallel">קבל"מ חשמל</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪7,150</span><span class="budget-max">מקס׳ ₪7,150</span></div>
+      </div>
+      <div class="task-row parallel">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">שקעים × 7 + לד מדרגות × 6 (סעיפים 43,44)</div>
+          <div class="task-meta">שקעים מוגני מים | לד בפרופיל אלומיניום</div>
+          <div class="task-tags"><span class="tag tag-sn">#43 #44</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪6,540</span><span class="budget-max">מקס׳ ₪6,540</span></div>
+      </div>
+      <div class="task-row parallel">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">מתגים פנים + חיווט ארגון (סעיפים 49,50)</div>
+          <div class="task-meta">מתגי טאץ׳ WiFi | יחושב לפי ספירה בפועל</div>
+          <div class="task-tags"><span class="tag tag-sn">#49 #50</span><span class="tag tag-critical">⚠️ ספירה בפועל</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-val">₪5,420</span><span class="budget-max">מקס׳ ₪5,420</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">אדניות מונחות × 5 (סעיפים 75,76,77)</div>
+          <div class="task-meta">⚠️ מחיר לא אושר — לדווח לרונן לפני יציקה!</div>
+          <div class="task-subs">
+            <div class="task-sub">אדנית בריכה 60×60×60 ס"מ × 1</div>
+            <div class="task-sub">אדניות מקלחון 110×40×40 ס"מ × 2</div>
+            <div class="task-sub">אדניות חצר 100×40×40 ס"מ × 2</div>
+          </div>
+          <div class="task-tags">
+            <span class="tag tag-sn">#75 #76 #77</span>
+            <span class="tag tag-noauth">🔴 מחיר לאישור</span>
+          </div>
+        </div>
+        <div class="task-budget">
+          <span class="budget-na">TBD</span>
+          <span class="budget-max">⚠️ לאשר עם רונן</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-name">ש10 — בדיקות + ניקיון + מסירה</div>
+      <div class="day-date">7-11.7.2025</div>
+      <div class="day-total">₪6,300</div>
+      <div class="day-toggle">▼</div>
+    </div>
+    <div class="day-tasks open">
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">בדיקת חשמל ע״י חשמלאי מוסמך</div>
+          <div class="task-meta">חובה לפני מסירה | פרוטוקול חתום</div>
+          <div class="task-tags"><span class="tag tag-block">🔴 חובה לפני מסירה</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-na">קבל"מ</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">בדיקת השקייה — כל קוו + שרשורי</div>
+          <div class="task-meta">לפתוח כל קו ולוודא לחץ + ניקוז</div>
+          <div class="task-tags"><span class="tag tag-verify">✅ לבדוק</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-na">—</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">ניקיון מלא + פינוי שארית חומרים</div>
+          <div class="task-meta">לכלול שטיפת כל הריצוף + חיפוי</div>
+          <div class="task-tags"><span class="tag tag-verify">✅ סיום</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-na">—</span></div>
+      </div>
+      <div class="task-row">
+        <div class="task-check" onclick="toggleCheck(this)"></div>
+        <div class="task-body">
+          <div class="task-title">סיור מסירה עם רונן + לקוח</div>
+          <div class="task-meta">רשימת ליקויים חתומה | תמונות מסירה</div>
+          <div class="task-tags"><span class="tag tag-block">🔴 עם רונן בלבד</span></div>
+        </div>
+        <div class="task-budget"><span class="budget-na">—</span></div>
+      </div>
+      <div class="day-note">
+        <strong>🎯 מסירה מוצלחת = שלוש הבדיקות:</strong> (1) חשמלאי מוסמך חתם ✓ | (2) אין ליקויים פתוחים ✓ | (3) לקוח חתם על מסמך קבלה ✓
+      </div>
+    </div>
+  </div>
+
+  <div class="week-summary">
+    <div><div class="ws-label">תקציב ש9-10</div><div class="ws-val">₪19,140 + TBD</div></div>
+    <div style="text-align:left"><div class="ws-label">יעד סופי</div><div style="font-size:.78rem;color:#4ade80">מסירה 11.7.2025 ✓</div></div>
+  </div>
+</div>
+
+<!-- ════ SIGNATURE ════ -->
+
+<div class="sig-box">
+  <div class="sig-title">✍️ אישור קריאה והבנה — רפי מנהל העבודה</div>
+  <p style="font-size:.82rem;color:var(--gray);line-height:1.6">קראתי את לו״ז העבודה והתקציבים המפורטים לעיל. אני מתחייב לעמוד בתקציבים הרשומים ולא לחרוג ללא אישור מפורש מרונן הופמן.</p>
+  <div class="sig-row">
+    <div class="sig-field"><label>חתימה: ___________________</label></div>
+    <div class="sig-field"><label>תאריך: ___________________</label></div>
+  </div>
+</div>
+
+<!-- ════ LEGEND ════ -->
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--red2);border:1px solid #fecaca"></div>חסימה — חובה לפני המשך</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--blue2);border:1px solid #bfdbfe"></div>מקביל — קבלן משנה</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--amber2);border:1px solid #fde68a"></div>קריטי — להתריע לרונן</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green2);border:1px solid #bbf7d0"></div>לאשר לפני ביצוע</div>
+</div>
+
+</div><!-- /main-content -->
+
+<script>
+function toggleDay(header) {
+  const tasks = header.nextElementSibling;
+  const toggle = header.querySelector('.day-toggle');
+  tasks.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('done');
+  const row = el.closest('.task-row');
+  if (el.classList.contains('done')) {
+    row.style.opacity = '0.5';
+    row.style.textDecoration = 'line-through';
+  } else {
+    row.style.opacity = '';
+    row.style.textDecoration = '';
+  }
+}
+
+// Week nav active state
+const navLinks = document.querySelectorAll('.week-nav a');
+const weekBlocks = document.querySelectorAll('.week-block');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  weekBlocks.forEach(block => {
+    const top = block.offsetTop - 140;
+    if (window.scrollY >= top) current = '#' + block.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === current) link.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
