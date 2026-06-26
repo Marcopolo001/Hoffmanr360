@@ -1,0 +1,195 @@
+:root {
+  --navy: #0f2942;
+  --navy-2: #14304d;
+  --amber: #e8a838;
+  --bg: #f4f6f8;
+  --bubble-user: #1f6feb;
+  --bubble-bot: #ffffff;
+  --text: #16202b;
+  --muted: #5b6b7b;
+  --safe-h: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Noto Sans Hebrew', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.topbar {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  color: #fff;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  font-size: 26px;
+}
+.title {
+  font-weight: 700;
+  font-size: 18px;
+}
+.subtitle {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+.icon-btn[aria-pressed='false'] {
+  opacity: 0.4;
+}
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.msg {
+  max-width: 86%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  animation: pop 0.12s ease-out;
+}
+@keyframes pop {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+
+.msg.user {
+  align-self: flex-start;
+  background: var(--bubble-user);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.msg.bot {
+  align-self: flex-end;
+  background: var(--bubble-bot);
+  border-bottom-left-radius: 4px;
+}
+.msg .suggestion {
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+  color: var(--muted);
+  font-size: 14px;
+}
+.msg.bot.confirm {
+  border: 1.5px solid var(--amber);
+  background: #fff8ec;
+}
+
+.quick {
+  align-self: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+.quick button {
+  background: #fff;
+  border: 1px solid #d7dee6;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px calc(10px + var(--safe-h));
+  background: #fff;
+  border-top: 1px solid #e3e8ee;
+}
+.input {
+  flex: 1;
+  border: 1px solid #d7dee6;
+  border-radius: 22px;
+  padding: 12px 16px;
+  font-size: 16px; /* >=16px stops iOS zoom-on-focus */
+  outline: none;
+}
+.input:focus {
+  border-color: var(--bubble-user);
+}
+.send-btn {
+  background: var(--bubble-user);
+  color: #fff;
+  border: none;
+  border-radius: 22px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.mic-btn {
+  background: #eef2f6;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  flex: 0 0 auto;
+}
+.mic-btn.recording {
+  background: #ffe3e3;
+  animation: pulse 1s infinite;
+}
+.mic-btn.hidden {
+  display: none;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 80, 80, 0.18);
+  }
+}

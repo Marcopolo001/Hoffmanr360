@@ -1,9 +1,8 @@
-import type { Intent, IntentResult, ToolResult } from '../types.js';
-import type { MemoryStore } from '../memory/store.js';
+import type { IMemory, Intent, IntentResult, ToolResult } from '../types.js';
 import type { LLMProvider } from '../llm/index.js';
 
 export interface ToolContext {
-  memory: MemoryStore;
+  memory: IMemory;
   llm: LLMProvider;
 }
 

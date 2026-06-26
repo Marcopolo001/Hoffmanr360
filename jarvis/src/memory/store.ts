@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type {
   Contact,
+  IMemory,
   MemoryData,
   Project,
   Reminder,
@@ -24,7 +25,7 @@ const EMPTY: MemoryData = {
  * MVP: preferences, recurring contacts, project notes, open tasks, writing style.
  * Swappable for SQLite later without touching callers.
  */
-export class MemoryStore {
+export class MemoryStore implements IMemory {
   private data: MemoryData;
 
   constructor(private file: string) {

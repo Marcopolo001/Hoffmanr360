@@ -105,3 +105,27 @@ export interface MemoryData {
   tasks: Task[];
   reminders: Reminder[];
 }
+
+/**
+ * The memory contract the tools depend on. Both the file-backed MemoryStore
+ * (CLI) and the in-browser memory (PWA) implement it — so the exact same tools
+ * run unchanged in both environments.
+ */
+export interface IMemory {
+  getWritingStyle(): string;
+  setWritingStyle(style: string): void;
+  setPreference(key: string, value: string): void;
+  getPreferences(): Record<string, string>;
+  addContact(contact: Contact): void;
+  findContact(name: string): Contact | undefined;
+  listContacts(): Contact[];
+  upsertProject(name: string, patch?: Partial<Omit<Project, 'name'>>): Project;
+  findProject(name: string): Project | undefined;
+  listProjects(): Project[];
+  addTask(text: string, due?: string): Task;
+  openTasks(): Task[];
+  completeTask(idOrText: string): Task | undefined;
+  addReminder(text: string, when: string): Reminder;
+  listReminders(): Reminder[];
+  snapshot(): MemoryData;
+}

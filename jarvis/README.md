@@ -9,6 +9,11 @@ actions, and **always asks before anything irreversible** (sending, deleting, pa
 > Status: **Phase 1 MVP — typed commands, working today.** Voice and external
 > integrations are scaffolded behind stable interfaces and land in Phase 2.
 
+> 📱 **Want it on your iPhone?** There's a ready-to-install web app (PWA) that runs
+> the whole Jarvis engine in the browser — no server, no keys, Hebrew voice output,
+> works offline. See **[`web/README.md`](web/README.md)** for the 2-step setup
+> (deploy to Vercel → Add to Home Screen). Quick local preview: `npm run web:serve`.
+
 ---
 
 ## 1. Architecture

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+    <title>ג'רוויס — העוזר האישי</title>
+    <meta name="description" content="ג'רוויס — עוזר אישי חכם בעברית לניהול עסק, פרויקטים ובנייה." />
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0f2942" />
+
+    <!-- iOS: install to home screen, full-screen, custom icon -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ג'רוויס" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="icon-192.png" />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🏗️</span>
+        <div>
+          <div class="title">ג'רוויס</div>
+          <div class="subtitle">העוזר האישי שלך</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="voiceToggle" class="icon-btn" title="הקראת תשובות" aria-pressed="true">🔊</button>
+        <button id="clearBtn" class="icon-btn" title="ניקוי שיחה">🗑️</button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite"></main>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <button type="button" id="micBtn" class="mic-btn" title="דיבור">🎤</button>
+      <input
+        id="input"
+        class="input"
+        type="text"
+        placeholder="כתוב פקודה… למשל: תנסח לי הודעה ללקוח"
+        enterkeyhint="send"
+        autocapitalize="sentences"
+      />
+      <button type="submit" class="send-btn" title="שליחה">שלח</button>
+    </form>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
